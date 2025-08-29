@@ -21,32 +21,29 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
 
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-    this.userRepository = userRepository;
-    this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest req) {
-    if (userRepository.existsByEmail(req.getEmail())) {
-    return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already registered");
-    }
-    Role role = req.getRole() == null ? Role.CUSTOMER : req.getRole();
-    String hashed = passwordEncoder.encode(req.getPassword());
-    User user = new User(req.getEmail(), hashed, req.getFirstName(), req.getLastName(), role);
-    userRepository.save(user);
-    return ResponseEntity.status(HttpStatus.CREATED).build();
+        if (userRepository.existsByEmail(req.getEmail())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already registered");
+        }
+        Role role = req.getRole() == null ? Role.CUSTOMER : req.getRole();
+        String hashed = passwordEncoder.encode(req.getPassword());
+        User user = new User(req.getEmail(), hashed, req.getFirstName(), req.getLastName(), role);
+        userRepository.save(user);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    /**
-    * Basic Auth login probe. If credentials are valid (via Basic Auth), Spring injects Authentication.
-    * Without Authorization header or invalid creds, Spring returns 401 automatically.
-    */
+    
     @GetMapping("/login")
     public ResponseEntity<LoginResponse> login(Authentication authentication) {
-    // At this point, user is authenticated
-    User user = userRepository.findByEmail(authentication.getName()).orElseThrow();
-    return ResponseEntity.ok(new LoginResponse(
-    user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole().name()
-    ));
+
+        User user = userRepository.findByEmail(authentication.getName()).orElseThrow();
+        return ResponseEntity.ok(new LoginResponse(
+        user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole().name()
+        ));
     }
 }

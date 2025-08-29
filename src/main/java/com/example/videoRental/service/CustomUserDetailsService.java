@@ -38,6 +38,6 @@ public class CustomUserDetailsService implements UserDetailsService {
             user.getPassword(),
             true, true, true, true,
             authorities
-            );
+        );
     }
 }

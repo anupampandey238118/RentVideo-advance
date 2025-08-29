@@ -23,23 +23,20 @@ public class VideoController {
         this.videoService = videoService;
     }
 
-    // Private endpoint – any authenticated user
     @GetMapping("/api/videos")
     public ResponseEntity<List<Video>> listAvailable() {
         return ResponseEntity.ok(videoService.listAvailable());
     }
 
-    // Admin-only endpoints under /api/admin/videos/** (secured by SecurityConfig)
 
     @PostMapping("/api/admin/videos")
     public ResponseEntity<Video> create(@Valid @RequestBody Video video) {
-    // assume all videos available unless explicitly set
         if (video.getTitle() == null || video.getTitle().isBlank())
-        return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().build();
         if (video.getDirector() == null || video.getDirector().isBlank())
-        return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().build();
         if (video.getGenre() == null || video.getGenre().isBlank())
-        return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().build();
         Video saved = videoService.create(video);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }

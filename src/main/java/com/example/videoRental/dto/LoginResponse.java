@@ -9,11 +9,11 @@ public class LoginResponse {
 
 
     public LoginResponse(Long id, String email, String firstName, String lastName, String role) {
-    this.id = id;
-    this.email = email;
-    this.firstName = firstName;
-    this.lastName = lastName;
-    this.role = role;
+        this.id = id;
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.role = role;
     }
 
 

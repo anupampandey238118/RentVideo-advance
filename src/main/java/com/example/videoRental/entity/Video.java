@@ -29,10 +29,10 @@ public class Video {
     public Video() {}
 
     public Video(String title, String director, String genre, boolean available) {
-    this.title = title;
-    this.director = director;
-    this.genre = genre;
-    this.available = available;
+        this.title = title;
+        this.director = director;
+        this.genre = genre;
+        this.available = available;
     }
 
     public Long getId() { return id; }
