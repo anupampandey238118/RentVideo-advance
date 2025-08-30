@@ -6,6 +6,7 @@ public class LoginResponse {
     private String firstName;
     private String lastName;
     private String role;
+    private String token;
 
 
     public LoginResponse(Long id, String email, String firstName, String lastName, String role) {
